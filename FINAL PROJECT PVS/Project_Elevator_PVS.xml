@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>
+// Global declarations
+clock x;
+int lantai = 1;
+bool tekanAtas_Ya = false;
+bool tekanBawah_Ya = false;
+
+//bool benar = true;
+//bool salah = false;
+// Channels
+chan naik;
+chan tekanAtas;
+chan turun;
+chan tekanBawah;
+</declaration>
+	<template>
+		<name x="5" y="5">Elevator</name>
+		<location id="id0" x="136" y="238">
+			<name x="119" y="255">Bawah</name>
+		</location>
+		<location id="id1" x="289" y="85">
+			<name x="238" y="68">Naik</name>
+		</location>
+		<location id="id2" x="-34" y="85">
+			<name x="-17" y="76">Turun</name>
+			<label kind="invariant" x="-59" y="119">x &lt;= 5</label>
+		</location>
+		<location id="id3" x="127" y="-76">
+			<name x="117" y="-110">Atas</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id4">
+			<source ref="id2"/>
+			<target ref="id2"/>
+			<label kind="guard" x="-280" y="85">!tekanBawah_Ya &amp;&amp; x &lt; 5</label>
+			<nail x="-76" y="136"/>
+			<nail x="-76" y="59"/>
+		</transition>
+		<transition id="id5">
+			<source ref="id1"/>
+			<target ref="id1"/>
+			<label kind="guard" x="357" y="76">!tekanAtas_Ya &amp;&amp; x &lt; 5</label>
+			<nail x="331" y="34"/>
+			<nail x="331" y="127"/>
+			<nail x="331" y="127"/>
+		</transition>
+		<transition id="id6">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="221" y="170">lantai == 1 &amp;&amp; tekanAtas_Ya</label>
+			<label kind="synchronisation" x="246" y="144">tekanAtas!</label>
+			<label kind="assignment" x="204" y="195">x = 0</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id1"/>
+			<target ref="id3"/>
+			<label kind="guard" x="238" y="-17">x &gt;= 2</label>
+			<label kind="synchronisation" x="238" y="-34">naik!</label>
+			<label kind="assignment" x="229" y="0">lantai = 2</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id3"/>
+			<target ref="id2"/>
+			<label kind="guard" x="-51" y="-32">tekanBawah_Ya</label>
+			<label kind="synchronisation" x="-51" y="-8">tekanBawah!</label>
+			<label kind="assignment" x="-42" y="17">x=0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-17" y="153">x &gt;= 2</label>
+			<label kind="synchronisation" x="-8" y="170">turun!</label>
+			<label kind="assignment" x="-17" y="187">lantai = 1</label>
+		</transition>
+	</template>
+	<template>
+		<name>TombolAtas</name>
+		<location id="id10" x="-230" y="-25">
+			<name x="-272" y="-34">Ya</name>
+		</location>
+		<location id="id11" x="68" y="-25">
+			<name x="85" y="-34">Tidak</name>
+		</location>
+		<init ref="id11"/>
+		<transition id="id12">
+			<source ref="id11"/>
+			<target ref="id11"/>
+			<label kind="guard" x="152" y="-26">!tekanAtas_Ya</label>
+			<label kind="assignment" x="153" y="-8">tekanAtas_Ya = true</label>
+			<nail x="136" y="25"/>
+			<nail x="152" y="33"/>
+			<nail x="153" y="-85"/>
+			<nail x="144" y="-85"/>
+		</transition>
+		<transition id="id13">
+			<source ref="id11"/>
+			<target ref="id10"/>
+			<label kind="synchronisation" x="-229" y="51">tekanAtas?</label>
+			<label kind="assignment" x="-161" y="94">tekanAtas_Ya = true</label>
+			<nail x="-76" y="76"/>
+		</transition>
+		<transition id="id14">
+			<source ref="id10"/>
+			<target ref="id11"/>
+			<label kind="guard" x="-212" y="-127">tekanAtas_Ya</label>
+			<label kind="synchronisation" x="-187" y="-110">naik?</label>
+			<label kind="assignment" x="-229" y="-144">tekanAtas_Ya = false</label>
+			<nail x="-76" y="-119"/>
+		</transition>
+	</template>
+	<template>
+		<name>TombolBawah</name>
+		<location id="id15" x="-221" y="-8">
+			<name x="-255" y="-17">Ya</name>
+		</location>
+		<location id="id16" x="93" y="0">
+			<name x="110" y="-8">Tidak</name>
+		</location>
+		<init ref="id16"/>
+		<transition id="id17">
+			<source ref="id16"/>
+			<target ref="id16"/>
+			<label kind="guard" x="170" y="-8">!tekanBawah_Ya</label>
+			<label kind="assignment" x="170" y="8">tekanBawah_Ya = true</label>
+			<nail x="162" y="64"/>
+			<nail x="162" y="-63"/>
+		</transition>
+		<transition id="id18">
+			<source ref="id16"/>
+			<target ref="id15"/>
+			<label kind="synchronisation" x="-102" y="-144">tekanBawah?</label>
+			<label kind="assignment" x="-153" y="-127">tekanBawah_Ya = true</label>
+			<nail x="-54" y="-106"/>
+			<nail x="-63" y="-106"/>
+		</transition>
+		<transition id="id19">
+			<source ref="id15"/>
+			<target ref="id16"/>
+			<label kind="guard" x="-127" y="102">tekanBawah_Ya</label>
+			<label kind="synchronisation" x="-85" y="85">turun?</label>
+			<label kind="assignment" x="-161" y="119">tekanBawah_Ya = false</label>
+			<nail x="-59" y="85"/>
+		</transition>
+	</template>
+	<system>
+system Elevator, TombolAtas, TombolBawah;
+</system>
+	<queries>
+		<query>
+			<formula>A[] not deadlock</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-06-19 18:39:53 +0700">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; Elevator.Atas</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-06-19 18:39:56 +0700">
+			</result>
+		</query>
+		<query>
+			<formula>A&lt;&gt; Elevator.Bawah</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-06-19 17:49:22 +0700">
+			</result>
+		</query>
+		<query>
+			<formula>A[] (Elevator.Turun imply x &lt;= 5)
+</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-06-19 18:07:40 +0700">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; Elevator.Atas imply tekanAtas_Ya </formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-06-19 19:32:35 +0700">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; (tekanAtas_Ya and Elevator.Atas)
+
+</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-06-19 19:22:25 +0700">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; (tekanBawah_Ya == true)</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-06-19 19:29:38 +0700">
+			</result>
+		</query>
+	</queries>
+</nta>
